@@ -36,13 +36,12 @@ class InventoryPage {
   }
 
   getAddToCartButton(name) {
-    return this.getItemContainer(name).$("button");
+    return this.getItemContainer(name).$('[data-test^="add-to-cart"]');
   }
 
   async openItem(name) {
-    const item = await this.getItemName(name);
-    await item.waitForDisplayed();
-    await item.scrollIntoView();
+    const item = await this.getItemContainer(name).$("a");
+    await item.waitForClickable();
     await item.click();
   }
 
