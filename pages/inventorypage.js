@@ -3,30 +3,6 @@ class InventoryPage {
     return $$(".inventory_item");
   }
 
-  get itemSauceLabsBackpackLink() {
-    return $(`//div[text()="Sauce Labs Backpack"]`);
-  }
-
-  get itemSauceLabsBackpackName() {
-    return $(`//div[text()="Sauce Labs Backpack"]`);
-  }
-
-  get itemSauceLabsBackpackDesc() {
-    return $('[data-test="inventory-item-desc"]');
-  }
-
-  get itemSauceLabsBackpackPrice() {
-    return $('[data-test="inventory-item-price"]');
-  }
-
-  get itemSauceLabsBackpackBtn() {
-    return $('[data-test="add-to-cart-sauce-labs-backpack"]');
-  }
-
-  get itemSauceLabsBackpackBtnRemove() {
-    return $('[data-test="remove-sauce-labs-backpack"]');
-  }
-
   get footer() {
     return $(".footer");
   }
@@ -43,12 +19,28 @@ class InventoryPage {
     return $(".social_linkedin a");
   }
 
-  getItemByName(name) {
-    return $(`//div[text()="${name}"]`);
+  getItemContainer(name) {
+    return $(`//div[@class="inventory_item"][.//div[text()="${name}"]]`);
+  }
+
+  getItemName(name) {
+    return this.getItemContainer(name).$(".inventory_item_name");
+  }
+
+  getItemPrice(name) {
+    return this.getItemContainer(name).$(".inventory_item_price");
+  }
+
+  getItemDesc(name) {
+    return this.getItemContainer(name).$(".inventory_item_desc");
+  }
+
+  getAddToCartButton(name) {
+    return this.getItemContainer(name).$("button");
   }
 
   async openItem(name) {
-    const item = await this.getItemByName(name);
+    const item = await this.getItemName(name);
     await item.waitForDisplayed();
     await item.scrollIntoView();
     await item.click();
