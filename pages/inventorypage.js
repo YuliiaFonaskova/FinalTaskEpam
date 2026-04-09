@@ -1,60 +1,58 @@
 class InventoryPage {
+  get inventoryList() {
+    return $$(".inventory_item");
+  }
 
-    get inventoryList () {
-        return $$('.inventory_item')
-    }
-
-    get itemSauceLabsBackpackLink () {
+  get itemSauceLabsBackpackLink() {
     return $(`//div[text()="Sauce Labs Backpack"]`);
-}
+  }
 
-    get itemSauceLabsBackpackName () {
-        return $(`//div[text()="Sauce Labs Backpack"]`);
-    }
-    
-    get itemSauceLabsBackpackDesc () {
-        return $('[data-test="inventory-item-desc"]');
-    }
+  get itemSauceLabsBackpackName() {
+    return $(`//div[text()="Sauce Labs Backpack"]`);
+  }
 
-    get itemSauceLabsBackpackPrice () {
-        return $('[data-test="inventory-item-price"]');
-    }
+  get itemSauceLabsBackpackDesc() {
+    return $('[data-test="inventory-item-desc"]');
+  }
 
-    get itemSauceLabsBackpackBtn() {
-        return $('[data-test="add-to-cart-sauce-labs-backpack"]');
-    }
+  get itemSauceLabsBackpackPrice() {
+    return $('[data-test="inventory-item-price"]');
+  }
 
-    get itemSauceLabsBackpackBtnRemove() {
-        return $('[data-test="remove-sauce-labs-backpack"]')
-    }
+  get itemSauceLabsBackpackBtn() {
+    return $('[data-test="add-to-cart-sauce-labs-backpack"]');
+  }
 
-    get footer() {
-        return $('.footer');
-    }
+  get itemSauceLabsBackpackBtnRemove() {
+    return $('[data-test="remove-sauce-labs-backpack"]');
+  }
 
-    get twitter() {
-        return $('.social_twitter a');
-    }
+  get footer() {
+    return $(".footer");
+  }
 
-    get facebook() {
-        return $('.social_facebook a');
-    }
+  get twitter() {
+    return $(".social_twitter a");
+  }
 
-    get linkedin() {
-        return $('.social_linkedin a');
-    }
+  get facebook() {
+    return $(".social_facebook a");
+  }
 
-    getItemByName(name) {
+  get linkedin() {
+    return $(".social_linkedin a");
+  }
+
+  getItemByName(name) {
     return $(`//div[text()="${name}"]`);
-}
+  }
 
-
-    async openItem(name) {
+  async openItem(name) {
     const item = await this.getItemByName(name);
     await item.waitForDisplayed();
     await item.scrollIntoView();
     await item.click();
-}
+  }
 }
 
 module.exports = new InventoryPage();
