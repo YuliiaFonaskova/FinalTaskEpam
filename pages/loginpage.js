@@ -7,7 +7,7 @@ class LoginPage {
     return $("#password");
   }
 
-  get btn() {
+  get loginButton() {
     return $("#login-button");
   }
 
@@ -15,19 +15,21 @@ class LoginPage {
     return $('[data-test="error"]');
   }
 
-  getItemByName(name) {
-    return $(`//div[text()="${name}"]`);
-  }
-
   async openUrl() {
     await browser.url("https://www.saucedemo.com/");
+    await this.userNameInput.waitForDisplayed();
   }
 
   async login(username, password) {
     await this.userNameInput.setValue(username);
     await this.passwordInput.setValue(password);
-    await this.btn.waitForClickable();
-    await this.btn.click();
+    await this.loginButton.waitForClickable();
+    await this.loginButton.click();
+  }
+
+  async loginAsStandardUser() {
+    await this.openUrl();
+    await this.login("standard_user", "secret_sauce");
   }
 }
 
