@@ -45,6 +45,12 @@ class InventoryPage {
     await item.scrollIntoView();
     await item.click();
   }
+
+  async addToCart(name) {
+    const button = await this.getAddToCartButton(name);
+    await button.waitForClickable();
+    await button.click();
+  }
 }
 
 module.exports = new InventoryPage();

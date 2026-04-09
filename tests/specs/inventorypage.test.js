@@ -23,6 +23,14 @@ describe("Inventory test", () => {
     // THEN user should see 6 products
     await expect(InventoryPage.inventoryList).toBeElementsArrayOfSize(6);
   });
+
+  it("Each product should have name, price and description", async () => {
+    const productName = "Sauce Labs Backpack";
+
+    await expect(InventoryPage.getItemName(productName)).toBeDisplayed();
+    await expect(InventoryPage.getItemPrice(productName)).toBeDisplayed();
+    await expect(InventoryPage.getItemDesc(productName)).toBeDisplayed();
+  });
 });
 
 describe("Should display footer social links", () => {

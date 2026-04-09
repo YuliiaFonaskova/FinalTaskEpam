@@ -3,8 +3,21 @@ class CartPage {
     return $('[data-test="shopping-cart-link"]');
   }
 
-  get cartItemName() {
-    return $(".inventory_item_name");
+  get cartItems() {
+    return $$(".cart_item");
+  }
+
+  getItemByName(name) {
+    return $(`//div[@class="cart_item"][.//div[contains(text(),"${name}")]]`);
+  }
+
+  getItemName(name) {
+    return this.getItemByName(name).$(".inventory_item_name");
+  }
+
+  async openCart() {
+    await this.cartButton.waitForClickable();
+    await this.cartButton.click();
   }
 }
 
