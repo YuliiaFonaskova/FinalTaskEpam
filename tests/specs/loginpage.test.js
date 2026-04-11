@@ -6,6 +6,7 @@ describe("Login tests", () => {
   });
 
   it("Should login with valid values", async () => {
+    console.log("[TEST] Attempt login with valid credentials");
     // WHEN user enters valid username and password
     await LoginPage.loginAsStandardUser();
 
@@ -16,6 +17,7 @@ describe("Login tests", () => {
 
   it("Should show error for invalid password", async () => {
     // WHEN user enters incorrect password
+    console.log("[TEST] Attempt login with invalid password");
     await LoginPage.login("standard_user", "wrong_password");
 
     // THEN error message should be displayed
@@ -26,6 +28,7 @@ describe("Login tests", () => {
   });
 
   it("Should show error for empty fields", async () => {
+    console.log("[TEST] Attempt login with empty fields");
     // WHEN user submits empty login form
     await LoginPage.login("", "");
 

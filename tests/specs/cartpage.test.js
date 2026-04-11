@@ -11,7 +11,8 @@ describe("Cart Page", () => {
   });
 
   it("Should add product to cart and display it in cart", async () => {
-    console.log(`Adding product to cart: ${productName}`);
+    // WHEN user adds product to cart
+    console.log(`[TEST] Adding product to cart: ${productName}`);
 
     await InventoryPage.addToCart(productName);
 
@@ -19,7 +20,7 @@ describe("Cart Page", () => {
 
     const url = await browser.getUrl();
     expect(url).toContain("cart");
-
+    // THEN product should be visible in cart
     await expect(CartPage.getItemName(productName)).toHaveText(productName);
   });
 });

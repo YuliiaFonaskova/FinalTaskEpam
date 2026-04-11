@@ -8,7 +8,7 @@ describe("Inventory test", () => {
   });
 
   it("Should open inventory page after login", async () => {
-    // GIVEN user is logged in and on inventory page
+    // GIVEN user is logged in
     const url = await browser.getUrl();
 
     // THEN inventory page should be opened
@@ -16,7 +16,7 @@ describe("Inventory test", () => {
   });
 
   it("Checking inventory list", async () => {
-    // GIVEN user is on inventory page
+    console.log("[TEST] Checking inventory list");
 
     // WHEN inventory items are loaded
 
@@ -25,6 +25,7 @@ describe("Inventory test", () => {
   });
 
   it("Each product should have name, price and description", async () => {
+    // THEN each product should have name, price and description
     const productName = "Sauce Labs Backpack";
 
     await expect(InventoryPage.getItemName(productName)).toBeDisplayed();
@@ -40,8 +41,10 @@ describe("Should display footer social links", () => {
   });
 
   it("Should display footer social links", async () => {
+    console.log("[TEST] Checking footer links");
+    // WHEN user scrolls to footer
     await InventoryPage.footer.scrollIntoView();
-
+    // THEN social links should be displayed
     await expect(InventoryPage.twitter).toBeDisplayed();
     await expect(InventoryPage.facebook).toBeDisplayed();
     await expect(InventoryPage.linkedin).toBeDisplayed();

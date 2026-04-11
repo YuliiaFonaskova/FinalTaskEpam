@@ -20,8 +20,8 @@ npm run wdio
 
 ## Generate Allure report
 
-npx allure generate allure-results --clean
-npx allure open
+allure generate ./allure-results --clean
+allure open
 
 ## Covered scenarios
 
