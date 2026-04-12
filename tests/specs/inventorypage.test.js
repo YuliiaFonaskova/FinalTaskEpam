@@ -1,5 +1,6 @@
 const InventoryPage = require("../../pages/inventorypage");
 const LoginPage = require("../../pages/loginpage");
+const Logger = require("../../utils/logger");
 
 describe("Inventory test", () => {
   beforeEach(async () => {
@@ -16,7 +17,7 @@ describe("Inventory test", () => {
   });
 
   it("Checking inventory list", async () => {
-    console.log("[TEST] Checking inventory list");
+    Logger.log("[TEST] Checking inventory list");
 
     // WHEN inventory items are loaded
 
@@ -41,7 +42,7 @@ describe("Should display footer social links", () => {
   });
 
   it("Should display footer social links", async () => {
-    console.log("[TEST] Checking footer links");
+    Logger.log("[TEST] Checking footer links");
     // WHEN user scrolls to footer
     await InventoryPage.footer.scrollIntoView();
     // THEN social links should be displayed

@@ -40,4 +40,8 @@ allure open
 - Parallel execution
 - Mixed locators (CSS + XPath)
 - Dynamic product selection (parameterized tests)
-- Simple logging (console.log)
+
+## Logging
+
+A custom logger is implemented to improve readability and structure of logs.
+The logger is a simple utility class that wraps `console.log` and adds a `[TEST]` prefix to each message.

@@ -2,6 +2,7 @@ const InventoryPage = require("../../pages/inventorypage");
 const ProductPage = require("../../pages/productpage");
 const LoginPage = require("../../pages/loginpage");
 const CartPage = require("../../pages/cartpage");
+const Logger = require("../../utils/logger");
 
 function productTests(productName) {
   describe(`Product Details (${productName})`, () => {
@@ -10,7 +11,7 @@ function productTests(productName) {
     });
 
     it("Should verify product details", async () => {
-      console.log(`[TEST] Opening product page for ${productName}`);
+      Logger.log(`[TEST] Opening product page for ${productName}`);
 
       const product = {
         name: await InventoryPage.getItemName(productName).getText(),
@@ -31,7 +32,7 @@ function productTests(productName) {
     });
 
     it("Should add product to cart", async () => {
-      console.log(`[TEST] Adding ${productName} to cart`);
+      Logger.log(`[TEST] Adding ${productName} to cart`);
 
       // GIVEN user is on product page
 

@@ -1,6 +1,7 @@
 const InventoryPage = require("../../pages/inventorypage");
 const CartPage = require("../../pages/cartpage");
 const LoginPage = require("../../pages/loginpage");
+const Logger = require("../../utils/logger");
 
 describe("Cart Page", () => {
   const productName = "Sauce Labs Backpack";
@@ -12,7 +13,7 @@ describe("Cart Page", () => {
 
   it("Should add product to cart and display it in cart", async () => {
     // WHEN user adds product to cart
-    console.log(`[TEST] Adding product to cart: ${productName}`);
+    Logger.log(`[TEST] Adding product to cart: ${productName}`);
 
     await InventoryPage.addToCart(productName);
 
